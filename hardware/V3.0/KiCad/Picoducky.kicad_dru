@@ -1,0 +1,23 @@
+(version 1)
+# JLCPCB 2-layer, 1 oz rules not covered by Board Setup > Constraints
+# Source: https://jlcpcb.com/capabilities/pcb-capabilities (checked 2026-12-08)
+
+(rule "JLC PTH pad hole to copper 0.28mm"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint hole_clearance (min 0.28mm)))
+
+(rule "JLC pad hole to pad hole 0.45mm"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Pad_Type != 'SMD' && B.Pad_Type != 'SMD'")
+	(constraint hole_to_hole (min 0.45mm)))
+
+(rule "JLC PTH annular ring 0.18mm"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint annular_width (min 0.18mm)))
+
+(rule "JLC pad to pad 0.15mm (different nets)"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Net != B.Net")
+	(constraint clearance (min 0.15mm)))
+
+(rule "JLC pad to track/via/zone 0.1mm"
+	(condition "A.Type == 'Pad' && B.Type != 'Pad'")
+	(constraint clearance (min 0.1mm)))
